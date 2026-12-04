@@ -23,8 +23,8 @@ jobs:
           java-version: "17"
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
+        
+uses: android-actions/setup-android@v4
       - name: Build APK
         uses: firebelley/godot-export@v6.0.0
         with:
