@@ -55,8 +55,14 @@ jobs:
           export_debug: true
           verbose: true
 
+         - name: Show exported files
+        run: |
+          echo "Checking exported APK files:"
+          find project/Godot/build -type f -print
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: LAST-STAND-APK
-          path: project/Godot/build/last-stand.apk
+          path: project/Godot/build/
+          if-no-files-found: error
